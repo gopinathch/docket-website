@@ -1,259 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Docket – Coming Soon</title>
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #fff;
-      padding: 1rem;
-    }
-
-    .container {
-      text-align: center;
-      max-width: 560px;
-      width: 100%;
-      padding: 2.5rem 2rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
-    }
-
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #e94560;
-      margin-bottom: 1.5rem;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 8vw, 3.5rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-
-    .tagline {
-      font-size: 1.05rem;
-      color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 2.5rem;
-      line-height: 1.6;
-    }
-
-    .signup-form {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .signup-form input[type="text"],
-    .signup-form input[type="email"] {
-      flex: 1;
-      padding: 0.8rem 1.1rem;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .signup-form input::placeholder {
-      color: rgba(255, 255, 255, 0.4);
-    }
-
-    .signup-form input:focus {
-      border-color: #e94560;
-    }
-
-    .signup-form button {
-      width: 100%;
-      padding: 0.85rem 1.5rem;
-      background: #e94560;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .signup-form button:hover {
-      background: #c73652;
-    }
-
-    .signup-form button:active {
-      transform: scale(0.98);
-    }
-
-    .message {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      min-height: 1.4em;
-    }
-
-    .message.success { color: #4ade80; }
-    .message.error   { color: #f87171; }
-
-    .footer {
-      margin-top: 2rem;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.3);
-    }
-
-    @media (max-width: 420px) {
-      .input-row {
-        flex-direction: column;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docket360 | AI practice assistant for small law firms</title>
+<meta name="description" content="Explore Docket360’s plans for streamlined client intake, guided onboarding, practice area matching, and AI-assisted contract review for small law firms.">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="container">
-    <div class="logo">Docket</div>
-
-    <h1>Coming Soon</h1>
-
-    <p class="tagline">
-      We're working hard to bring you something amazing.<br />
-      If you are a legal or legal firm, sign up for early access and be the first to know when we launch.
-    </p>
-
-    <form class="signup-form" id="signupForm" novalidate>
-      <div class="input-row">
-        <input type="text" id="firstName" name="firstName" placeholder="First name" autocomplete="given-name" />
-        <input type="text" id="lastName" name="lastName" placeholder="Last name" autocomplete="family-name" />
-      </div>
-      <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email" required />
-      <button type="submit">Notify Me</button>
-    </form>
-
-    <p class="message" id="formMessage" role="status" aria-live="polite"></p>
-
-    <p class="footer">© 2026 Docket. All rights reserved.</p>
-  </div>
-
-  <script>
-    (function () {
-      var form = document.getElementById('signupForm');
-      var emailInput = document.getElementById('email');
-      var messageEl = document.getElementById('formMessage');
-
-      function isValidEmail(value) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
-      }
-
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        messageEl.className = 'message';
-        messageEl.textContent = '';
-
-        var email = emailInput.value.trim();
-
-        if (!email) {
-          messageEl.className = 'message error';
-          messageEl.textContent = 'Please enter your email address.';
-          emailInput.focus();
-          return;
-        }
-
-        if (!isValidEmail(email)) {
-          messageEl.className = 'message error';
-          messageEl.textContent = 'Please enter a valid email address.';
-          emailInput.focus();
-          return;
-        }
-
-        // Store registration locally (replace with a real API call as needed)
-        var registrations = [];
-        try {
-          registrations = JSON.parse(localStorage.getItem('earlySignups') || '[]');
-          if (!Array.isArray(registrations)) registrations = [];
-        } catch (e) {
-          registrations = [];
-        }
-        var alreadyRegistered = registrations.some(function (r) {
-          return r.email.toLowerCase() === email.toLowerCase();
-        });
-
-        if (alreadyRegistered) {
-          messageEl.className = 'message error';
-          messageEl.textContent = 'This email is already registered. We\u2019ll be in touch!';
-          return;
-        }
-
-        var firstName = document.getElementById('firstName').value.trim();
-        var lastName = document.getElementById('lastName').value.trim();
-
-        // Validate that at least one of the name fields is provided
-        if (!firstName && !lastName) {
-          messageEl.className = 'message error';
-          messageEl.textContent = 'Please enter at least a first or last name.';
-          document.getElementById('firstName').focus();
-          return;
-        }
-        
-        registrations.push({
-          firstName: firstName,
-          lastName: lastName,
-          email: email,
-          registeredAt: new Date().toISOString()
-        });
-        localStorage.setItem('earlySignups', JSON.stringify(registrations));
-
-        // Submit to Google Form
-        submitToGoogleForm(firstName, lastName, email);
-
-        form.reset();
-        messageEl.className = 'message success';
-        messageEl.textContent = '\u2713 You\u2019re on the list! We\u2019ll notify you at launch.';
-      });
-
-      function submitToGoogleForm(firstName, lastName, email) {
-        // Google Form submission URL
-        var formId = '1FAIpQLSd6oyy8swz7cLTewl9iVNpk1yG1xSHt3cBfw6bLjwq0yVHOMQ';
-        var formUrl = 'https://docs.google.com/forms/d/e/' + formId + '/formResponse';
-        
-        // Google Form entry IDs
-        var formData = new FormData();
-        formData.append('entry.466219312', firstName);  // First Name
-        formData.append('entry.281612430', lastName);    // Last Name
-        formData.append('entry.331818840', email);        // Email
-        
-        // Submit using fetch with no-cors mode to avoid CORS issues
-        fetch(formUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: formData
-        }).catch(function() {
-          // Silently handle errors as no-cors mode doesn't provide response
-        });
-      }
-    }());
-  </script>
-</body>
-</html>
+<body id="top">
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="#top"><svg width="38" height="40" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 2H19A18 18 0 0 1 19 38H2V32H19A12 12 0 0 0 19 8H2ZM2 11H19A9 9 0 0 1 19 29H2V23H19A3 3 0 0 0 19 17H2Z"/></svg>Docket<span>360</span></a>
+<div class="links"><a href="#features">Features</a><a href="#vision">Our vision</a></div>
+<a class="btn" href="#signup">Get early access <span>↗</span></a>
+</nav></header>
+<main>
+<section class="hero wrap">
+<div>
+<div class="label">Built for small law firms</div>
+<h1>From first call<br>to <em>final clause.</em></h1>
+<p>Docket360 helps law firms simplify client intake, identify the right engagements, and accelerate contract review, giving legal professionals more time to focus on their clients.</p>
+<div class="actions"><a class="btn" href="#signup">Get early access <span>↗</span></a><a class="more" href="#features">Explore features <span>↓</span></a></div>
+</div>
+<img src="court.svg" width="640" height="500" alt="">
+</section>
+<section id="features"><div class="wrap">
+<div class="label">Planned features</div>
+<h2>Less administration. More time for clients.</h2>
+<div class="grid">
+<article>
+<svg viewBox="0 0 32 32"><path d="M4 4H10L13 11L9 14Q12 20 18 23L21 19L28 22V28Q19 31 9 21Q1 12 4 4ZM17 4V11H24M17 11L26 2"/></svg>
+<h3>Streamlined Client Intake</h3>
+<p>Use missed call recovery to follow up automatically with prospective clients, even after hours. Invite them to describe their needs and choose a convenient time to speak.</p>
+</article>
+<article>
+<svg viewBox="0 0 32 32"><path d="M11 6H5V29H27V6H21M11 3H21V9H11ZM10 15L12 17L15 13M18 16H22M10 22L12 24L15 20M18 23H22"/></svg>
+<h3>Guided Client Onboarding</h3>
+<p>Guide prospective clients through questions tailored to their matter. Give your team a summary of key dates, parties, and available documents before the first consultation.</p>
+</article>
+<article>
+<svg viewBox="0 0 32 32"><circle cx="13" cy="10" r="6"/><path d="M3 28V25Q3 18 13 18Q17 18 19 20M19 25L23 29L31 19"/></svg>
+<h3>Practice Area Matching</h3>
+<p>Compare the client’s needs with your firm’s practice areas, experience, and jurisdictions. Flag missing details so an attorney can decide whether to offer a consultation.</p>
+</article>
+<article>
+<svg viewBox="0 0 32 32"><path d="M17 28H5V3H19L25 9V15M18 3V10H25M10 14H17M10 19H14M26 25L31 30"/><circle cx="22" cy="21" r="6"/></svg>
+<h3>Intelligent Contract Review</h3>
+<p>Use AI to locate clauses on renewal, termination, and assignment. Check each finding against the original wording and turn confirmed notice periods into reminders.</p>
+</article>
+</div></div></section>
+<section id="vision"><div class="wrap"><div class="label">Our vision</div>
+<h2>Simplifying the business of practicing law.</h2><p>We envision a future where small law firms can focus more on practicing law and less on administrative work. Docket360 brings intelligent automation to everyday legal workflows, from client intake and engagement assessment to contract review and routine follow-ups, helping legal professionals deliver more responsive, personalized client service.</p></div></section>
+<section id="signup" class="wrap">
+<div><div class="label">Early access</div><h2>Join the waitlist</h2><p>We’ll email you when Docket360 opens for early access.</p></div>
+<form id="signupForm">
+<div class="names"><label>First name<input id="firstName" autocomplete="given-name" maxlength="100"></label>
+<label>Last name<input id="lastName" autocomplete="family-name" maxlength="100"></label></div>
+<label>Email address<input id="email" type="email" autocomplete="email" required></label>
+<button class="btn">Join the waitlist <span>→</span></button>
+<p id="formMessage" role="status">Enter at least one name and your email. Submitted via Google Forms.</p>
+</form></section>
+</main>
+<footer><div class="wrap">© 2026 Docket360 <a href="#top">Back to top ↑</a></div></footer>
+<script src="signup.js"></script>
+</body></html>
